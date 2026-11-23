@@ -7,6 +7,7 @@ editor's toolbar. It opens fxEditor, CodeCogs' equation editor, in a dialog: a t
 and structures, a rendered maths view to build the equation in, and a LaTeX view that stays in
 step with it. The author chooses how the equation goes into the document - as MathML (the
 default), as an SVG image, or as LaTeX text (`$...$` inline, `$$...$$` on its own line) for [fxTeX](https://fxeditor.codecogs.com/docs/0-fxtex.php) to typeset on the page that shows it - and double-clicking an inserted equation opens it for editing again.
+LaTeX in the content shows as the maths it is while it is edited, and is saved as the LaTeX, character for character (`latexAsMaths: false` in the design turns this off).
 
 The plugin is a single script, `eqneditor.js`, with no build step.
 

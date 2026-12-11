@@ -1217,6 +1217,21 @@
         } );
     }
 
+    // Adds attributes to an element the schema already allows, keeping the ones it has.
+    function allowAttributes( schema, name, names ) {
+        var rule = schema.getElementRule( name );
+        if ( !rule ) {
+            schema.addValidElements( name + '[' + names.join( '|' ) + ']' );
+            return;
+        }
+        if ( !rule.attributes ) return;
+        names.forEach( function ( a ) {
+            if ( rule.attributes[ a ] ) return;
+            rule.attributes[ a ] = {};
+            if ( rule.attributesOrder ) rule.attributesOrder.push( a );
+        } );
+    }
+
     tinymce.PluginManager.add( 'eqneditor', function ( editor ) {
         allowSvgInMath( editor );
 
@@ -1563,8 +1578,11 @@
                 MATHML_ELEMENTS.map( function ( name ) { return name + '[*]'; } ).join( ',' ) );
             allowSvgElements( editor.schema );
 
-            // The wrapper the converter puts the spoken text on.
-            editor.schema.addValidElements( 'span[class|role|aria-label|aria-hidden]' );
+            // The wrapper the converter puts the spoken text on. Added to span's existing rule, not
+            // through addValidElements('span[...]'), which replaces the rule: that left span with
+            // these four attributes only, so every style (the text colour picker's included), id,
+            // title and lang was stripped from every span on the page.
+            allowAttributes( editor.schema, 'span', [ 'class', 'role', 'aria-label', 'aria-hidden' ] );
 
             // TinyMCE does not count <math> as content, so a paragraph holding nothing but an
             // equation - which is how a display equation is inserted - was judged empty and cleared
